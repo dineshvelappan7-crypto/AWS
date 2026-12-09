@@ -1,208 +1,877 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Outfield: Cricketers Who Changed the Game</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Legends | Hall of Greats</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--grass:#17352A;--grass-2:#214A39;--chalk:#F6F4EE;--ball:#C4271B;--straw:#D9C98B;
-  --bg:#F6F4EE;--ink:#1B1F1D;--card:#FFFFFF;--line:#D8D4C8;--muted:#5B625E}
-@media (prefers-color-scheme:dark){:root{--bg:#101A15;--ink:#EEF0EA;--card:#17261E;--line:#2C4036;--muted:#A5B2AA;color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
-h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.02;margin:0}
-button{font:inherit}
-:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+:root {
+    --green: #b7ff35;
+    --dark: #080d0b;
+    --card: #121b17;
+    --gold: #f4c75e;
+}
 
-.hero{background:var(--grass);color:var(--chalk);padding:clamp(2rem,6vw,5rem) clamp(1.2rem,5vw,4rem) 0;overflow:hidden}
-.hero-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
-.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:2.5rem}
-.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:800;letter-spacing:-.03em}
-.hero p{max-width:34ch;color:#D5DDD6;margin:1.3rem 0 1.8rem;font-size:1.1rem}
-.btn{background:var(--ball);color:#fff;border:0;border-radius:999px;padding:.8rem 1.4rem;font-weight:500;cursor:pointer;transition:transform .2s,background .2s}
-.btn:hover{background:#DA3326;transform:translateY(-2px)}
-.btn:active{transform:translateY(1px) scale(.97)}
-.scene{width:100%;height:auto;display:block}
-.ground{fill:var(--grass-2)}.pitch{fill:var(--straw);opacity:.9}.stump{fill:var(--chalk)}.bail{fill:var(--straw)}
-.ballwrap{fill:var(--ball)}.seam{fill:none;stroke:#F6E3DF;stroke-width:1.4;stroke-dasharray:2 2.5}
-.play .ball{animation:bowl 1.6s cubic-bezier(.45,.05,.55,.95) both}
-.play .spin{animation:spin .5s linear 3 both}
-.play .stumps{animation:wobble .9s ease-out 1.1s both;transform-origin:50% 100%;transform-box:fill-box}
-.play .b1{animation:bail1 1s ease-out 1.1s both}
-.play .b2{animation:bail2 1s ease-out 1.1s both}
-@keyframes bowl{0%{transform:translate(0,0)}45%{transform:translate(160px,190px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}70%{transform:translate(250px,140px)}100%{transform:translate(330px,235px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes wobble{0%{transform:rotate(0)}20%{transform:rotate(6deg)}45%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}100%{transform:rotate(0)}}
-@keyframes bail1{to{transform:translate(-30px,-70px) rotate(-200deg);opacity:0}}
-@keyframes bail2{to{transform:translate(40px,-90px) rotate(240deg);opacity:0}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-main{max-width:1100px;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) clamp(1.2rem,5vw,4rem)}
-main h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em}
-.sub{color:var(--muted);max-width:52ch;margin:.7rem 0 1.6rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
-.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:.45rem 1rem;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.chip:hover{border-color:var(--ball)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
-.card{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0;cursor:pointer;color:var(--ink);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.3,1),border-color .3s,opacity .35s,box-shadow .3s}
-.card::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--ball);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-.card:hover{transform:translateY(-6px);border-color:var(--ball);box-shadow:0 14px 28px #0002}
-.card:hover::after{transform:scaleX(1)}
-.card.hide{opacity:0;transform:scale(.92)}
-.card[hidden]{display:none}
-.ph{position:relative;aspect-ratio:4/5;background:var(--grass);display:grid;place-items:center;overflow:hidden}
-.ph b{font-family:"Bricolage Grotesque",sans-serif;font-size:3.2rem;color:var(--chalk);font-weight:800}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
-.card:hover .ph img{transform:scale(1.06)}
-.info{padding:1rem 1.1rem 1.3rem}
-.card h3{font-size:1.25rem}
-.role{color:var(--muted);font-size:.92rem;margin:.3rem 0 .6rem}
-.hint{font-size:.9rem;color:var(--ball);font-weight:500}
+html { scroll-behavior: smooth; }
 
-dialog{border:0;border-radius:18px;padding:0;max-width:min(560px,92vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0007;overflow:hidden}
-dialog[open]{animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
-dialog::backdrop{background:#0a1510b3;animation:fade .3s}
-@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}}
-@keyframes fade{from{opacity:0}}
-.d-top{background:var(--grass);color:var(--chalk);display:flex;gap:1.2rem;align-items:center;padding:1.4rem 1.6rem}
-.d-ph{width:92px;height:110px;border-radius:10px;flex:none;position:relative;overflow:hidden;background:var(--grass-2);display:grid;place-items:center}
-.d-ph b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem}
-.d-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.d-top h3{font-size:2rem}
-.d-top span{color:#C9D3CB}
-.d-body{padding:1.5rem 1.6rem 1.6rem}
-.big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(3.2rem,14vw,4.8rem);line-height:1;color:var(--ball);letter-spacing:-.03em}
-.big-l{color:var(--muted);margin:.3rem 0 1.2rem}
-.close{margin-top:1.2rem;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.65rem 1.3rem;cursor:pointer;transition:transform .2s}
-.close:hover{transform:scale(1.05)}
-footer{padding:2rem;text-align:center;color:var(--muted);font-size:.9rem}
-@media (max-width:760px){.hero-in{grid-template-columns:1fr}.brand{margin-bottom:1.5rem}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, #1c57252b, transparent 35%),
+      radial-gradient(circle at 85% 70%, #b7ff3512, transparent 35%);
+    z-index: -1;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* NAVBAR */
+nav {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #080d0beF;
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #b7ff3525;
+}
+
+.logo {
+    font-family: Orbitron;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--green);
+}
+
+.logo span { color: white; }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #ccc;
+    transition: .3s;
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 600px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, #080d0b 10%, #080d0bd9 50%, #080d0b60),
+      url("https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1800&q=85")
+      center/cover;
+}
+
+.hero-content {
+    max-width: 720px;
+    animation: slideUp 1s ease;
+}
+
+.tag {
+    color: var(--green);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: Orbitron;
+    font-size: clamp(40px, 7vw, 82px);
+    line-height: 1.12;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--green);
+    text-shadow: 0 0 35px #b7ff3570;
+}
+
+.hero p {
+    color: #bbb;
+    line-height: 1.9;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 27px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+    border: 1px solid var(--green);
+}
+
+.btn-primary {
+    background: var(--green);
+    color: #10150d;
+}
+
+.btn-outline {
+    color: var(--green);
+    background: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #b7ff3540;
+}
+
+/* SCOREBOARD */
+.score-section {
+    padding: 30px 8%;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: linear-gradient(120deg, #14241b, #0e1511);
+    border: 1px solid #b7ff3530;
+    border-radius: 12px;
+    padding: 25px;
+    gap: 20px;
+}
+
+.score-item {
+    text-align: center;
+    border-right: 1px solid #ffffff20;
+}
+
+.score-item:last-child { border: none; }
+
+.score-item h2 {
+    font-family: Orbitron;
+    font-size: 30px;
+    color: var(--green);
+}
+
+.score-item p {
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+/* PLAYERS */
+.players-section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: var(--green);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-family: Orbitron;
+    font-size: clamp(27px, 4vw, 43px);
+    margin-top: 15px;
+}
+
+.section-heading h2 span { color: var(--green); }
+
+.section-heading p {
+    color: #999;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* SEARCH */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    background: #131b17;
+    border: 1px solid #ffffff25;
+    border-radius: 6px;
+    padding: 13px 18px;
+    width: 270px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-box:focus { border-color: var(--green); }
+
+.filter {
+    background: #131b17;
+    color: white;
+    border: 1px solid #ffffff25;
+    border-radius: 6px;
+    padding: 13px 20px;
+    outline: none;
+    font-family: inherit;
+}
+
+.filter option { background: #121b17; }
+
+/* PLAYER GRID */
+.player-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.player-card {
+    position: relative;
+    height: 390px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid #ffffff12;
+    cursor: pointer;
+    transition: .4s;
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.player-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.player-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: var(--green);
+    box-shadow: 0 15px 40px #b7ff3520;
+}
+
+.player-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: .6s;
+}
+
+.player-card:hover img {
+    transform: scale(1.1);
+}
+
+.player-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 35%, #080d0b 100%);
+}
+
+.player-info {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+}
+
+.player-info small {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.player-info h3 {
+    font-family: Orbitron;
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.player-info p {
+    color: #bbb;
+    font-size: 11px;
+}
+
+.view-profile {
+    display: inline-block;
+    color: var(--green);
+    font-size: 11px;
+    margin-top: 12px;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .3s;
+}
+
+.player-card:hover .view-profile {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: #aaa;
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+/* QUOTE SECTION */
+.quote-section {
+    padding: 85px 10%;
+    text-align: center;
+    background: linear-gradient(120deg, #15251b, #0b120e);
+    border-top: 1px solid #b7ff3520;
+    border-bottom: 1px solid #b7ff3520;
+}
+
+.quote-section h2 {
+    font-family: Orbitron;
+    font-size: clamp(23px, 4vw, 36px);
+    line-height: 1.5;
+}
+
+.quote-section h2 span { color: var(--green); }
+
+.quote-section p {
+    color: #aaa;
+    margin-top: 20px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* FOOTER */
+footer {
+    padding: 40px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    color: var(--green);
+    font-family: Orbitron;
+    font-size: 20px;
+}
+
+footer p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #000c;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    background: #142019;
+    border: 1px solid var(--green);
+    border-radius: 15px;
+    max-width: 650px;
+    width: 100%;
+    padding: 35px;
+    position: relative;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    animation: zoomIn .3s ease;
+}
+
+.modal-content img {
+    width: 190px;
+    height: 230px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+}
+
+.modal-text h2 {
+    font-family: Orbitron;
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.modal-text p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--green);
+}
+
+/* FLOATING BALL */
+.cricket-ball {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    background: #c91f26;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 20px #ff313180;
+    z-index: 50;
+    animation: bounce 3s infinite ease-in-out;
+}
+
+.cricket-ball::after {
+    content: "";
+    position: absolute;
+    height: 48px;
+    width: 15px;
+    border-right: 2px dashed white;
+    border-left: 2px dashed white;
+    left: 13px;
+    top: -3px;
+    transform: rotate(30deg);
+}
+
+/* ANIMATIONS */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-15px) rotate(180deg); }
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+    .player-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media(max-width:700px) {
+    .player-grid { grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .player-card { height: 320px; }
+    .hero { min-height: 550px; padding: 70px 7%; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #0c1510;
+        flex-direction: column;
+        padding: 25px;
+    }
+    .nav-links.show { display: flex; }
+    .menu-btn { display: block; }
+    .scoreboard { grid-template-columns: 1fr; }
+    .score-item { border-right: none; border-bottom: 1px solid #ffffff20; padding: 15px; }
+    .score-item:last-child { border: none; }
+    .modal-content { flex-direction: column; text-align: center; }
+    .modal-content img { width: 150px; height: 160px; }
+}
+
+@media(max-width:400px) {
+    .player-grid { grid-template-columns: 1fr; }
+    .player-card { height: 400px; }
+}
 </style>
 </head>
+
 <body>
-<header class="hero">
-  <div class="hero-in">
-    <div>
-      <div class="brand">Outfield</div>
-      <h1>Cricketers who changed the game</h1>
-      <p>Ten players, ten styles. Pick one to see the number they&rsquo;re known for.</p>
-      <button class="btn" id="replay" type="button">Bowl again</button>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">CRICKET<span>LEGENDS.</span></div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">HOME</a>
+        <a href="#players">PLAYERS</a>
+        <a href="#about">ABOUT</a>
     </div>
-    <svg class="scene play" id="scene" viewBox="0 0 400 300" role="img" aria-label="A cricket ball pitches and hits the stumps, sending the bails flying">
-      <rect class="ground" x="0" y="250" width="400" height="50"/>
-      <rect class="pitch" x="40" y="250" width="320" height="18" rx="3"/>
-      <g class="stumps">
-        <rect class="stump" x="262" y="150" width="8" height="104" rx="2"/>
-        <rect class="stump" x="282" y="150" width="8" height="104" rx="2"/>
-        <rect class="stump" x="302" y="150" width="8" height="104" rx="2"/>
-      </g>
-      <rect class="bail b1" x="263" y="144" width="26" height="4" rx="2"/>
-      <rect class="bail b2" x="283" y="144" width="26" height="4" rx="2"/>
-      <g transform="translate(20,40)"><g class="ball"><g class="spin">
-        <circle class="ballwrap" r="13"/><path class="seam" d="M-11,-5 Q0,3 11,-5 M-11,5 Q0,13 11,5"/>
-      </g></g></g>
-    </svg>
-  </div>
-</header>
 
-<main>
-  <h2>The players</h2>
-  <p class="sub">Filter by role, then open a card for a headline number from their career.</p>
-  <div class="chips" id="chips" role="group" aria-label="Filter by role">
-    <button class="chip" data-f="all" aria-pressed="true">All</button>
-    <button class="chip" data-f="Batter" aria-pressed="false">Batters</button>
-    <button class="chip" data-f="Bowler" aria-pressed="false">Bowlers</button>
-    <button class="chip" data-f="All-rounder" aria-pressed="false">All-rounders</button>
-    <button class="chip" data-f="Wicketkeeper" aria-pressed="false">Wicketkeepers</button>
-  </div>
-  <div class="grid" id="grid"></div>
-</main>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
 
-<dialog id="dlg" aria-labelledby="d-name">
-  <div class="d-top">
-    <div class="d-ph" id="d-ph"></div>
-    <div><h3 id="d-name"></h3><span id="d-meta"></span></div>
-  </div>
-  <div class="d-body">
-    <div class="big" id="d-num">0</div>
-    <div class="big-l" id="d-label"></div>
-    <p id="d-text"></p>
-    <button class="close" id="close" type="button">Close</button>
-  </div>
-</dialog>
-<footer>Figures are career highlights as widely reported. Check official scorecards for exact records.</footer>
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">THE ULTIMATE CRICKET EXPERIENCE</div>
+
+        <h1>WHERE <span>LEGENDS</span><br>ARE BORN.</h1>
+
+        <p>
+            Celebrate the greatest names in cricket history.
+            Explore legendary players, discover their stories
+            and experience the spirit of the gentleman's game.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#players" class="btn btn-primary">EXPLORE LEGENDS →</a>
+            <a href="#about" class="btn btn-outline">DISCOVER MORE</a>
+        </div>
+    </div>
+</section>
+
+<!-- SCOREBOARD -->
+<section class="score-section">
+    <div class="scoreboard">
+        <div class="score-item">
+            <h2 class="counter" data-target="10">0</h2>
+            <p>ICONIC PLAYERS</p>
+        </div>
+        <div class="score-item">
+            <h2 class="counter" data-target="7">0</h2>
+            <p>CRICKET NATIONS</p>
+        </div>
+        <div class="score-item">
+            <h2>∞</h2>
+            <p>UNFORGETTABLE MOMENTS</p>
+        </div>
+    </div>
+</section>
+
+<!-- PLAYERS -->
+<section class="players-section" id="players">
+
+    <div class="section-heading">
+        <small>MEET THE GREATS</small>
+        <h2>THE CRICKET <span>LEGENDS</span></h2>
+        <p>Ten extraordinary players. One beautiful game.</p>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+    <div class="controls">
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="🔍 Search player..."
+        >
+
+        <select id="countryFilter" class="filter">
+            <option value="all">All Countries</option>
+            <option value="India">India</option>
+            <option value="Pakistan">Pakistan</option>
+            <option value="Australia">Australia</option>
+            <option value="England">England</option>
+            <option value="South Africa">South Africa</option>
+            <option value="West Indies">West Indies</option>
+        </select>
+    </div>
+
+    <!-- PLAYER CARDS -->
+    <div class="player-grid" id="playerGrid"></div>
+
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section" id="about">
+    <h2>
+        "CRICKET IS NOT JUST A GAME,<br>
+        IT'S A <span>PASSION.</span>"
+    </h2>
+    <p>ONE GAME • ONE PASSION • MILLIONS OF FANS</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>CRICKET LEGENDS</h2>
+    <p>Celebrating the spirit of cricket | © 2026 All Rights Reserved</p>
+    <p>Designed with ❤️ for Cricket Lovers</p>
+</footer>
+
+<div class="cricket-ball"></div>
+
+<!-- PLAYER POPUP -->
+<div class="modal" id="playerModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="Player">
+        <div class="modal-text">
+            <h2 id="modalName"></h2>
+            <p id="modalCountry"></p>
+            <p id="modalRole"></p>
+            <p id="modalBio" style="margin-top:12px"></p>
+        </div>
+    </div>
+</div>
 
 <script>
-/* PHOTOS: put one image per player in an "images" folder next to this file.
-   The file name is the img value below, e.g. images/sachin-tendulkar.jpg.
-   Until a photo exists, the card shows the player's initials. */
-var P=[
- {n:"Sachin Tendulkar",i:"ST",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/sachin.jfif",c:"India",r:"Batter",num:15921,suf:"",l:"Test runs",t:"Debuted at 16 and played international cricket for 24 years. He retired as the leading run-scorer in Test cricket."},
- {n:"Virat Kohli",i:"VK",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/virat.jfif",c:"India",r:"Batter",num:50,suf:"",l:"ODI hundreds",t:"Known for chasing down big totals. He passed Tendulkar&rsquo;s ODI century record during the 2023 World Cup."},
- {n:"MS Dhoni",i:"MS",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/ms.jfif",c:"India",r:"Wicketkeeper",num:3,suf:"",l:"ICC trophies as captain",t:"Won the 2007 T20 World Cup, the 2011 World Cup and the 2013 Champions Trophy. Famous for calm finishes and quick stumpings."},
- {n:"Jasprit Bumrah",i:"JB",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/jasprit.jfif",c:"India",r:"Bowler",num:15,suf:"",l:"wickets at the 2024 T20 World Cup",t:"A slingy action and precise yorkers. He was Player of the Tournament as India won the title."},
- {n:"Joe Root",i:"JR",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/joe.jfif",c:"England",r:"Batter",num:13000,suf:"+",l:"Test runs",t:"England&rsquo;s all-time leading Test run-scorer, with a compact technique and a lot of patience against spin."},
- {n:"Ben Stokes",i:"BS",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/stokes.jfif",c:"England",r:"All-rounder",num:135,suf:"*",l:"not out at Headingley 2019",t:"His Ashes innings kept England alive in a Test they looked certain to lose. He also starred in the 2019 World Cup final."},
- {n:"Brian Lara",i:"BL",https://cricketers-amazon.s3.ap-south-1.amazonaws.com/lara.jfif",c:"West Indies",r:"Batter",num:400,suf:"*",l:"highest Test score, vs England 2004",t:"A high backlift and huge patience at the crease. He also scored 501 not out in a county match for Warwickshire."},
- {n:"Shane Warne",i:"SW",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/shane.jfif",c:"Australia",r:"Bowler",num:708,suf:"",l:"Test wickets",t:"Made leg-spin fashionable again. His first ball in Ashes cricket, to Mike Gatting in 1993, is called the Ball of the Century."},
- {n:"Babar Azam",i:"BA",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/babar.jfif",c:"Pakistan",r:"Batter",num:5000,suf:"",l:"ODI runs, the fastest ever (97 innings)",t:"Known for his cover drive. He has captained Pakistan in all three formats."},
- {n:"Jacques Kallis",i:"JK",img:"https://cricketers-amazon.s3.ap-south-1.amazonaws.com/kallis.jfif",c:"South Africa",r:"All-rounder",num:13289,suf:"",l:"Test runs, plus 292 wickets",t:"One of the few players to score over 10,000 runs and take over 250 wickets in Tests. He was a steady opener and a useful seam bowler."}
+
+// PLAYER DATABASE
+const players = [
+    {
+        name: "Babar Azam",
+        country: "Pakistan",
+        role: "Batter",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/babar.jfif",
+        bio: "A stylish right-handed batter known for his elegant stroke play and consistency across international cricket."
+    },
+    {
+        name: "Jasprit Bumrah",
+        country: "India",
+        role: "Fast Bowler",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/jasprit.jfif",
+        bio: "One of the most distinctive fast bowlers in modern cricket, known for his unique action and exceptional bowling skills."
+    },
+    {
+        name: "Joe Root",
+        country: "England",
+        role: "Batter",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/joe.jfif",
+        bio: "An accomplished English batter celebrated for his technique, temperament and remarkable consistency."
+    },
+    {
+        name: "Jacques Kallis",
+        country: "South Africa",
+        role: "All-rounder",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/kallis.jfif",
+        bio: "One of cricket's greatest all-rounders, combining outstanding batting with effective pace bowling."
+    },
+    {
+        name: "Brian Lara",
+        country: "West Indies",
+        role: "Batter",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/lara.jfif",
+        bio: "A legendary West Indian batter famous for his extraordinary batting talent and record-breaking innings."
+    },
+    {
+        name: "MS Dhoni",
+        country: "India",
+        role: "Wicketkeeper / Batter",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/ms.jfif",
+        bio: "A celebrated Indian wicketkeeper-batter and captain, admired for his calm leadership and finishing ability."
+    },
+    {
+        name: "Sachin Tendulkar",
+        country: "India",
+        role: "Batter",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/sachin.jfif",
+        bio: "The legendary Master Blaster, whose extraordinary career inspired generations of cricket fans."
+    },
+    {
+        name: "Shane Warne",
+        country: "Australia",
+        role: "Spin Bowler",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/shane.jfif",
+        bio: "An iconic Australian leg-spinner who transformed the art of spin bowling with his extraordinary skill."
+    },
+    {
+        name: "Ben Stokes",
+        country: "England",
+        role: "All-rounder",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/stokes.jfif",
+        bio: "An explosive English all-rounder known for his match-winning performances and fearless approach."
+    },
+    {
+        name: "Virat Kohli",
+        country: "India",
+        role: "Batter",
+        image: "https://cricketers-amazon.s3.ap-south-1.amazonaws.com/virat.jfif",
+        bio: "A modern batting superstar known for his aggressive mindset, fitness and exceptional run-scoring ability."
+    }
 ];
-function photo(p,cls){
-  return '<b>'+p.i+'</b><img src="images/'+p.img+'.jpg" alt="'+p.n+'" onerror="this.remove()">';
+
+// DISPLAY PLAYER CARDS
+const grid = document.getElementById("playerGrid");
+
+function displayPlayers(list) {
+    grid.innerHTML = "";
+
+    if (list.length === 0) {
+        grid.innerHTML = '<div class="no-results" style="display:block">No players found! 🏏</div>';
+        return;
+    }
+
+    list.forEach((player, index) => {
+        const card = document.createElement("div");
+        card.className = "player-card";
+
+        card.innerHTML = `
+            <img src="${player.image}" alt="${player.name}"
+                 loading="lazy" onerror="this.style.display='none'">
+            <div class="player-info">
+                <small>${player.country.toUpperCase()}</small>
+                <h3>${player.name}</h3>
+                <p>${player.role}</p>
+                <span class="view-profile">VIEW PROFILE →</span>
+            </div>
+        `;
+
+        card.addEventListener("click", () => openModal(player));
+
+        grid.appendChild(card);
+
+        setTimeout(() => {
+            card.classList.add("visible");
+        }, index * 90);
+    });
 }
-var grid=document.getElementById('grid');
-P.forEach(function(p,k){
-  var b=document.createElement('button');
-  b.className='card';b.type='button';b.dataset.role=p.r;b.dataset.k=k;
-  b.innerHTML='<div class="ph">'+photo(p)+'</div><div class="info"><h3>'+p.n+'</h3><div class="role">'+p.c+', '+p.r+'</div><span class="hint">See their number</span></div>';
-  grid.appendChild(b);
+
+// SEARCH FUNCTION
+function filterPlayers() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const country = document.getElementById("countryFilter").value;
+
+    const filtered = players.filter(player => {
+        const matchesSearch =
+            player.name.toLowerCase().includes(search) ||
+            player.country.toLowerCase().includes(search) ||
+            player.role.toLowerCase().includes(search);
+
+        const matchesCountry =
+            country === "all" || player.country === country;
+
+        return matchesSearch && matchesCountry;
+    });
+
+    displayPlayers(filtered);
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input", filterPlayers);
+
+document.getElementById("countryFilter")
+    .addEventListener("change", filterPlayers);
+
+// MODAL
+function openModal(player) {
+    document.getElementById("modalImage").src = player.image;
+    document.getElementById("modalName").textContent = player.name;
+    document.getElementById("modalCountry").textContent =
+        "🌍 Country: " + player.country;
+    document.getElementById("modalRole").textContent =
+        "🏏 Role: " + player.role;
+    document.getElementById("modalBio").textContent = player.bio;
+
+    document.getElementById("playerModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    document.getElementById("playerModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "playerModal") closeModal();
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
 });
 
-document.getElementById('chips').addEventListener('click',function(e){
-  var c=e.target.closest('.chip');if(!c)return;
-  document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
-  var f=c.dataset.f;
-  document.querySelectorAll('.card').forEach(function(card){
-    var show=f==='all'||card.dataset.role===f;
-    if(show){card.hidden=false;requestAnimationFrame(function(){card.classList.remove('hide')})}
-    else{card.classList.add('hide');setTimeout(function(){if(card.classList.contains('hide'))card.hidden=true},300)}
-  });
+// MOBILE MENU
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("show");
+    });
 });
 
-var dlg=document.getElementById('dlg'),raf;
-grid.addEventListener('click',function(e){
-  var c=e.target.closest('.card');if(!c)return;
-  var p=P[c.dataset.k];
-  document.getElementById('d-ph').innerHTML=photo(p);
-  document.getElementById('d-name').textContent=p.n;
-  document.getElementById('d-meta').textContent=p.c+', '+p.r;
-  document.getElementById('d-label').textContent=p.l;
-  document.getElementById('d-text').innerHTML=p.t;
-  var el=document.getElementById('d-num');
-  dlg.showModal();
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=null,dur=1100;
-  cancelAnimationFrame(raf);
-  if(reduce){el.textContent=p.num.toLocaleString('en-US')+p.suf;return}
-  function step(ts){
-    if(!t0)t0=ts;
-    var q=Math.min((ts-t0)/dur,1),e2=1-Math.pow(1-q,3);
-    el.textContent=Math.round(p.num*e2).toLocaleString('en-US')+(q===1?p.suf:'');
-    if(q<1)raf=requestAnimationFrame(step);
-  }
-  raf=requestAnimationFrame(step);
-});
-document.getElementById('close').onclick=function(){dlg.close()};
-dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+// ANIMATED COUNTERS
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            let current = 0;
 
-var scene=document.getElementById('scene');
-document.getElementById('replay').onclick=function(){
-  scene.classList.remove('play');void scene.getBoundingClientRect();scene.classList.add('play');
-};
+            const increment = Math.max(1, Math.ceil(target / 40));
+
+            const timer = setInterval(() => {
+                current += increment;
+
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+
+                counter.textContent = current;
+            }, 35);
+
+            observer.unobserve(counter);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll(".counter").forEach(counter => {
+    observer.observe(counter);
+});
+
+// INITIALIZE WEBSITE
+displayPlayers(players);
+
 </script>
+
 </body>
 </html>
